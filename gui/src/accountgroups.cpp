@@ -18,7 +18,7 @@ static QStringList RegisteredMacs(const QString &profile)
     return macs;
 }
 
-void AddConsoleAccounts(QVariantList &rows, const QStringList &profiles, const QString &current_profile)
+void AddConsoleAccounts(QVariantList &rows, const QStringList &profiles, const QString &current_profile, const QString &default_name)
 {
     QStringList all_profiles = profiles;
     all_profiles.prepend(QString());
@@ -26,7 +26,7 @@ void AddConsoleAccounts(QVariantList &rows, const QStringList &profiles, const Q
     for (const QString &profile : all_profiles) {
         const QVariantMap account = {
             {"profile", profile},
-            {"label", profile.isEmpty() ? QStringLiteral("default") : profile},
+            {"label", !profile.isEmpty() ? profile : !default_name.isEmpty() ? default_name : QStringLiteral("default")},
             {"current", profile == current_profile},
         };
         for (const QString &mac : RegisteredMacs(profile))

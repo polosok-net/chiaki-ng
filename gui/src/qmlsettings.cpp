@@ -133,6 +133,17 @@ void QmlSettings::setGroupAccountsByConsole(bool enabled)
     emit groupAccountsByConsoleChanged();
 }
 
+QString QmlSettings::defaultProfileName() const
+{
+    return settings->GetDefaultProfileName();
+}
+
+void QmlSettings::setDefaultProfileName(const QString &name)
+{
+    settings->SetDefaultProfileName(name);
+    emit defaultProfileNameChanged();
+}
+
 float QmlSettings::hapticOverride() const
 {
     return settings->GetHapticOverride();
@@ -1911,6 +1922,7 @@ void QmlSettings::refreshAllKeys()
     emit showStreamStatsChanged();
     emit streamerModeChanged();
     emit groupAccountsByConsoleChanged();
+    emit defaultProfileNameChanged();
 #ifdef CHIAKI_GUI_ENABLE_STEAMDECK_NATIVE
     emit verticalDeckChanged();
     emit steamDeckHapticsChanged();
