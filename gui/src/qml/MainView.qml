@@ -301,34 +301,37 @@ Pane {
                     }
                 }
 
-                Label {
-                    Layout.alignment: Qt.AlignLeft | Qt.AlignVCenter
-                    text: {
-                        let t = "";
-                        if(modelData.duid)
+                ColumnLayout {
+                    Layout.fillWidth: true
+
+                    Label {
+                        Layout.alignment: Qt.AlignLeft | Qt.AlignVCenter
+                        text: {
+                            let t = "";
+                            if(modelData.duid)
+                                return t;
+                            t += qsTr("State: %1").arg(modelData.state);
+                            if(!modelData.discovered)
+                                return t;
+                            if (modelData.app)
+                                t += "\n" + qsTr("App: %1").arg(modelData.app);
+                            if (modelData.titleId)
+                                t += "\n" + qsTr("Title ID: %1").arg(modelData.titleId);
                             return t;
-                        t += qsTr("State: %1").arg(modelData.state);
-                        if(!modelData.discovered)
-                            return t;
-                        if (modelData.app)
-                            t += "\n" + qsTr("App: %1").arg(modelData.app);
-                        if (modelData.titleId)
-                            t += "\n" + qsTr("Title ID: %1").arg(modelData.titleId);
-                        return t;
+                        }
+                    }
+
+                    AccountRow {
+                        id: accountRow
+                        visible: delegate.grouped
+                        mac: modelData.mac || ""
+                        accounts: modelData.accounts || []
+                        picked: consolePane.accountPicks[modelData.mac] ?? null
+                        Layout.fillWidth: true
+                        showArrows: delegate.highlighted
+                        onStep: (dir) => delegate.pickAccount(dir)
                     }
                 }
-
-                AccountRow {
-                    id: accountRow
-                    visible: delegate.grouped
-                    mac: modelData.mac || ""
-                    accounts: modelData.accounts || []
-                    picked: consolePane.accountPicks[modelData.mac] ?? null
-                    showArrows: delegate.highlighted
-                    onStep: (dir) => delegate.pickAccount(dir)
-                }
-
-                Item { Layout.fillWidth: true }
 
                 ColumnLayout {
                     Layout.fillHeight: true

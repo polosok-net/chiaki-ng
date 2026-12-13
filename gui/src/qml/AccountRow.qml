@@ -20,17 +20,19 @@ ColumnLayout {
     }
 
     Label {
-        Layout.alignment: Qt.AlignHCenter
         text: qsTr("Profile")
         opacity: 0.7
     }
 
     RowLayout {
+        Layout.fillWidth: true
         ToolButton { text: "◀"; visible: accounts.length > 1; opacity: showArrows ? 1 : 0.4; focusPolicy: Qt.NoFocus; onClicked: step(-1) }
         Button {
             text: account.label
             font.bold: account.current
             highlighted: showArrows
+            Layout.fillWidth: true
+            Layout.minimumWidth: 100
             Layout.maximumWidth: 220
             focusPolicy: Qt.NoFocus
             onClicked: Chiaki.connectToHostAs(mac, selected)
