@@ -22,6 +22,8 @@ static QVector<QPair<uint32_t, Qt::Key>> key_map = {
     { CHIAKI_CONTROLLER_BUTTON_OPTIONS, Qt::Key_Menu },
     { CHIAKI_CONTROLLER_BUTTON_L3, Qt::Key_F1},
     { CHIAKI_CONTROLLER_BUTTON_R3, Qt::Key_F2},
+    { CHIAKI_CONTROLLER_ANALOG_BUTTON_L2, Qt::Key_F3 },
+    { CHIAKI_CONTROLLER_ANALOG_BUTTON_R2, Qt::Key_F4 },
 };
 
 QmlController::QmlController(Controller *c, uint32_t shortcut, QObject *t, QObject *parent)
@@ -42,6 +44,10 @@ QmlController::QmlController(Controller *c, uint32_t shortcut, QObject *t, QObje
     connect(controller, &Controller::StateChanged, this, [this]() {
         auto state = controller->GetState();
         auto buttons = state.buttons;
+        if (state.l2_state > 128)
+            buttons |= CHIAKI_CONTROLLER_ANALOG_BUTTON_L2;
+        if (state.r2_state > 128)
+            buttons |= CHIAKI_CONTROLLER_ANALOG_BUTTON_R2;
 
         if (state.left_x > 30000)
             buttons |= CHIAKI_CONTROLLER_BUTTON_DPAD_RIGHT;
