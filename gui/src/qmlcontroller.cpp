@@ -36,7 +36,7 @@ QmlController::QmlController(Controller *c, uint32_t shortcut, QObject *t, QObje
     connect(repeat_timer, &QTimer::timeout, this, [this]() {
         if (!repeat_running++)
             repeat_timer->start(80);
-        sendKey(pressed_key);
+        sendKey(pressed_key, Qt::NoModifier, true);
         if (repeat_running == 50)
             repeat_timer->stop();
     });
@@ -120,7 +120,7 @@ QString QmlController::GetVIDPID() const
     return controller->GetVIDPIDString();
 }
 
-void QmlController::sendKey(Qt::Key key, Qt::KeyboardModifiers modifiers)
+void QmlController::sendKey(Qt::Key key, Qt::KeyboardModifiers modifiers, bool autorep)
 {
     // SDL2-compat/SDL3 on macOS can expose a single physical controller as
     // two devices, creating two QmlController instances that both fire for
@@ -145,8 +145,8 @@ void QmlController::sendKey(Qt::Key key, Qt::KeyboardModifiers modifiers)
             receiver = focus_window;
     }
 
-    QKeyEvent press(QEvent::KeyPress, key, modifiers);
-    QKeyEvent release(QEvent::KeyRelease, key, Qt::NoModifier);
+    QKeyEvent press(QEvent::KeyPress, key, modifiers, QString(), autorep);
+    QKeyEvent release(QEvent::KeyRelease, key, Qt::NoModifier, QString(), autorep);
     QGuiApplication::sendEvent(receiver, &press);
     QGuiApplication::sendEvent(receiver, &release);
 }

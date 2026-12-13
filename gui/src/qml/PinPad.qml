@@ -27,8 +27,9 @@ FocusScope {
     activeFocusOnTab: true
 
     function type(digit) {
-        if (text.length < 4)
-            text += digit;
+        if (acceptableInput)
+            return;
+        text += digit;
         if (acceptableInput)
             entered();
     }
@@ -40,7 +41,14 @@ FocusScope {
         cursor = digits[next] ? next : 10;
     }
 
-    Keys.onPressed: (event) => {
+    Keys.onPressed: (event) => handleKey(event)
+
+    function handleKey(event) {
+        const arrow = [Qt.Key_Left, Qt.Key_Right, Qt.Key_Up, Qt.Key_Down].includes(event.key);
+        if (event.isAutoRepeat && (buttonMode || !arrow)) {
+            event.accepted = true;
+            return;
+        }
         const mapped = buttonMode ? buttonKeys.indexOf(event.key) : -1;
         if (mapped >= 0)
             type(digits[mapped]);
@@ -52,10 +60,9 @@ FocusScope {
             text = text.slice(0, -1);
         else if (event.key === Qt.Key_Escape)
             canceled();
-        else if (event.key === Qt.Key_Left || event.key === Qt.Key_Right)
-            move(event.key === Qt.Key_Left ? -1 : 1, 0);
-        else if (event.key === Qt.Key_Up || event.key === Qt.Key_Down)
-            move(0, event.key === Qt.Key_Up ? -1 : 1);
+        else if (arrow)
+            move(event.key === Qt.Key_Left ? -1 : event.key === Qt.Key_Right ? 1 : 0,
+                 event.key === Qt.Key_Up ? -1 : event.key === Qt.Key_Down ? 1 : 0);
         else if (!buttonMode && (event.key === Qt.Key_Return || event.key === Qt.Key_Enter))
             type(digits[cursor]);
         else
