@@ -10,7 +10,7 @@ ColumnLayout {
     property var accounts: []
     property var picked: null
     property bool showArrows
-    readonly property var account: accounts.find(a => a.profile === picked) || accounts.find(a => a.current) || accounts[0] || {profile: "", label: ""}
+    readonly property var account: accounts.find(a => a.profile === picked) || accounts.find(a => a.current) || accounts[0] || {profile: "", label: "", current: false}
     readonly property string selected: account.profile
     signal step(int dir)
 
