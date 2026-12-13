@@ -1105,6 +1105,7 @@ Item {
             sessionPinDialogActive = true;
             view.updateOverlayInteractionActive();
         }
+        onOpened: Qt.inputMethod.show()
         onClosed: {
             view.releaseInput();
             sessionPinDialogActive = false;
@@ -1139,6 +1140,7 @@ Item {
         y: separateDialogY
         width: dialogWidth
         height: dialogHeight
+        onActiveChanged: if (active) Qt.inputMethod.show()
 
         onVisibleChanged: {
             if (visible) {
