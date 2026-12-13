@@ -5,32 +5,37 @@ import QtQuick.Controls.Material
 
 import org.streetpea.chiaking
 
-RowLayout {
+ColumnLayout {
     property string mac
     property var accounts: []
     property var picked: null
     property bool showArrows
-    readonly property string selected: (accounts.find(a => a.profile === picked) || accounts.find(a => a.current) || accounts[0] || {profile: ""}).profile
+    readonly property var account: accounts.find(a => a.profile === picked) || accounts.find(a => a.current) || accounts[0] || {profile: "", label: ""}
+    readonly property string selected: account.profile
+    signal step(int dir)
 
-    function next(step) {
+    function next(dir) {
         const profiles = accounts.map(a => a.profile);
-        return profiles[(profiles.indexOf(selected) + step + profiles.length) % profiles.length];
+        return profiles[(profiles.indexOf(selected) + dir + profiles.length) % profiles.length];
     }
 
-    Label { text: "◀"; visible: showArrows && accounts.length > 1 }
+    Label {
+        Layout.alignment: Qt.AlignHCenter
+        text: qsTr("Profile")
+        opacity: 0.7
+    }
 
-    Repeater {
-        model: accounts
+    RowLayout {
+        ToolButton { text: "◀"; visible: accounts.length > 1; opacity: showArrows ? 1 : 0.4; focusPolicy: Qt.NoFocus; onClicked: step(-1) }
         Button {
-            text: modelData.label
-            flat: true
-            highlighted: modelData.profile === selected
-            font.bold: modelData.current
+            text: account.label
+            font.bold: account.current
+            highlighted: showArrows
+            Layout.maximumWidth: 220
             focusPolicy: Qt.NoFocus
-            onClicked: Chiaki.connectToHostAs(mac, modelData.profile)
+            onClicked: Chiaki.connectToHostAs(mac, selected)
             Material.roundedScale: Material.SmallScale
         }
+        ToolButton { text: "▶"; visible: accounts.length > 1; opacity: showArrows ? 1 : 0.4; focusPolicy: Qt.NoFocus; onClicked: step(1) }
     }
-
-    Label { text: "▶"; visible: showArrows && accounts.length > 1 }
 }
