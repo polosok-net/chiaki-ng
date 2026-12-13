@@ -3032,6 +3032,12 @@ DialogView {
                             Material.roundedScale: Material.SmallScale
                         }
 
+                    C.CheckBox {
+                        text: qsTr("Group accounts under consoles (unchecked)")
+                        checked: Chiaki.settings.groupAccountsByConsole
+                        onToggled: Chiaki.settings.groupAccountsByConsole = checked
+                    }
+
                     C.Button {
                         id: exportButton
                         text: qsTr("Export settings to file")

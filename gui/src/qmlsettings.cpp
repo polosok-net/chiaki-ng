@@ -122,6 +122,17 @@ void QmlSettings::setStreamerMode(bool enabled)
     emit streamerModeChanged();
 }
 
+bool QmlSettings::groupAccountsByConsole() const
+{
+    return settings->GetGroupAccountsByConsole();
+}
+
+void QmlSettings::setGroupAccountsByConsole(bool enabled)
+{
+    settings->SetGroupAccountsByConsole(enabled);
+    emit groupAccountsByConsoleChanged();
+}
+
 float QmlSettings::hapticOverride() const
 {
     return settings->GetHapticOverride();
@@ -1899,6 +1910,7 @@ void QmlSettings::refreshAllKeys()
     emit startMicUnmutedChanged();
     emit showStreamStatsChanged();
     emit streamerModeChanged();
+    emit groupAccountsByConsoleChanged();
 #ifdef CHIAKI_GUI_ENABLE_STEAMDECK_NATIVE
     emit verticalDeckChanged();
     emit steamDeckHapticsChanged();
