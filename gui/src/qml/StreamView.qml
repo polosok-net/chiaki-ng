@@ -1101,11 +1101,11 @@ Item {
             standardButton(Dialog.Ok).enabled = Qt.binding(function() {
                 return pinField.acceptableInput;
             });
+            pinField.text = "";
             view.grabInput(pinField);
             sessionPinDialogActive = true;
             view.updateOverlayInteractionActive();
         }
-        onOpened: Qt.inputMethod.show()
         onClosed: {
             view.releaseInput();
             sessionPinDialogActive = false;
@@ -1115,22 +1115,17 @@ Item {
         onRejected: Chiaki.stopSession(false)
         Material.roundedScale: Material.MediumScale
 
-        TextField {
+        PinPad {
             id: pinField
-            echoMode: Chiaki.settings.streamerMode ? TextInput.Password : TextInput.Normal
-            implicitWidth: 200
-            validator: RegularExpressionValidator { regularExpression: /[0-9]{4}/ }
-            Keys.onReturnPressed: {
-                if(sessionPinDialog.standardButton(Dialog.Ok).enabled)
-                    sessionPinDialog.standardButton(Dialog.Ok).clicked()
-            }
+            onEntered: sessionPinDialog.standardButton(Dialog.Ok).clicked()
+            onCanceled: sessionPinDialog.reject()
         }
     }
 
     Window {
         id: separateSessionPinWindow
         readonly property int dialogWidth: 360
-        readonly property int dialogHeight: 220
+        readonly property int dialogHeight: 480
         visible: false
         flags: Qt.Dialog | Qt.FramelessWindowHint
         color: "transparent"
@@ -1140,7 +1135,6 @@ Item {
         y: separateDialogY
         width: dialogWidth
         height: dialogHeight
-        onActiveChanged: if (active) Qt.inputMethod.show()
 
         onVisibleChanged: {
             if (visible) {
@@ -1175,14 +1169,12 @@ Item {
                 font.pixelSize: 24
             }
 
-            TextField {
+            PinPad {
                 id: separatePinField
                 Layout.topMargin: 20
-                Layout.fillWidth: true
-                echoMode: Chiaki.settings.streamerMode ? TextInput.Password : TextInput.Normal
-                validator: RegularExpressionValidator { regularExpression: /[0-9]{4}/ }
-                Keys.onReturnPressed: if (acceptableInput) separatePinOkButton.clicked()
-                Keys.onEscapePressed: separateSessionPinWindow.visible = false
+                Layout.alignment: Qt.AlignHCenter
+                onEntered: separatePinOkButton.clicked()
+                onCanceled: separatePinCancelButton.clicked()
             }
 
             RowLayout {
@@ -1191,6 +1183,7 @@ Item {
                 spacing: 16
 
                 Button {
+                    id: separatePinCancelButton
                     text: qsTr("Cancel")
                     Keys.onReturnPressed: clicked()
                     onClicked: {
