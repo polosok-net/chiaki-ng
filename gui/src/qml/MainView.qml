@@ -325,6 +325,7 @@ Pane {
                     accounts: modelData.accounts || []
                     picked: consolePane.accountPicks[modelData.mac] ?? null
                     showArrows: delegate.highlighted
+                    onStep: (dir) => delegate.pickAccount(dir)
                 }
 
                 Item { Layout.fillWidth: true }
