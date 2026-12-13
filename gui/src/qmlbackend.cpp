@@ -330,6 +330,7 @@ QmlBackend::QmlBackend(Settings *settings, QmlMainWindow *window)
     connect(settings_qml, &QmlSettings::streamMenuShortcut3Changed, this, &QmlBackend::updateStreamShortcut);
     connect(settings_qml, &QmlSettings::streamMenuShortcut4Changed, this, &QmlBackend::updateStreamShortcut);
     connect(settings_qml, &QmlSettings::groupAccountsByConsoleChanged, this, &QmlBackend::hostsChanged);
+    connect(settings_qml, &QmlSettings::defaultProfileNameChanged, this, &QmlBackend::hostsChanged);
     connect(settings, &Settings::RegisteredHostsUpdated, this, &QmlBackend::hostsChanged);
     connect(settings, &Settings::HiddenHostsUpdated, this, &QmlBackend::hiddenHostsChanged);
     connect(settings, &Settings::ManualHostsUpdated, this, &QmlBackend::hostsChanged);
@@ -886,7 +887,7 @@ QVariantList QmlBackend::hosts() const
         out.append(m);
     }
     if (settings->GetGroupAccountsByConsole())
-        AddConsoleAccounts(out, settings->GetProfiles(), settings->GetCurrentProfile());
+        AddConsoleAccounts(out, settings->GetProfiles(), settings->GetCurrentProfile(), settings->GetDefaultProfileName());
     return out;
 }
 
